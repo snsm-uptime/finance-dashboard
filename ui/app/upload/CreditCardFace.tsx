@@ -157,7 +157,7 @@ export function CreditCardFace({
             className="min-w-0 flex-1 text-center font-bold uppercase tracking-[0.14em] text-white/20 text-[0.72rem] leading-none select-none pointer-events-none"
             aria-hidden
           >
-            Finance Helper
+            Finance Dashboard
           </span>
           <Contactless />
         </div>

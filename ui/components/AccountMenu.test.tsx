@@ -337,8 +337,8 @@ describe("AccountMenu", () => {
       const btn = findButton(host, "Password reset");
       return Boolean(btn && !btn.disabled);
     });
-    localStorage.setItem("fh_lang_cache", "es");
-    localStorage.setItem("fh_theme_cache", "dark");
+    localStorage.setItem("fd_lang_cache", "es");
+    localStorage.setItem("fd_theme_cache", "dark");
 
     const resetBtn = findButton(host, "Password reset");
     expect(resetBtn).toBeTruthy();
@@ -351,8 +351,8 @@ describe("AccountMenu", () => {
       expect.objectContaining({ method: "POST" }),
     );
     expect(assign).toHaveBeenCalledWith("/forgot-password");
-    expect(localStorage.getItem("fh_lang_cache")).toBeNull();
-    expect(localStorage.getItem("fh_theme_cache")).toBeNull();
+    expect(localStorage.getItem("fd_lang_cache")).toBeNull();
+    expect(localStorage.getItem("fd_theme_cache")).toBeNull();
     unmount();
   });
 

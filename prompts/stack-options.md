@@ -1,9 +1,9 @@
 <!-- Executable research prompt. When run, write the report to:
      _bmad-output/planning-artifacts/architecture/architecture-finance-helper-2026-08-03/stack-options.md -->
 
-# Stack options research — finance-helper
+# Stack options research — finance-dashboard
 
-You are a technical researcher selecting an implementation stack for **finance-helper**, a planning-only greenfield project. There is no application code yet. Do not invent implemented packages or assume a stack is already chosen.
+You are a technical researcher selecting an implementation stack for **finance-dashboard**, a planning-only greenfield project. There is no application code yet. Do not invent implemented packages or assume a stack is already chosen.
 
 ## Goal
 
@@ -97,7 +97,7 @@ Score each candidate against relevant capability IDs using:
 
 | Score | Meaning |
 | --- | --- |
-| `fit` | Strong match for finance-helper constraints |
+| `fit` | Strong match for finance-dashboard constraints |
 | `partial` | Usable with gaps or extra work |
 | `poor` | Conflicts with PRD/UX hard requirements |
 
@@ -137,7 +137,7 @@ Write the report to:
 Use this structure exactly:
 
 ```markdown
-# Stack options — finance-helper
+# Stack options — finance-dashboard
 
 ## Capability inventory
 

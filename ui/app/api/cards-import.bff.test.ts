@@ -16,7 +16,7 @@ function okJson(body: unknown = {}) {
 const cookieRequest = (url: string, init?: RequestInit) =>
   new Request(url, {
     ...init,
-    headers: { cookie: "fh_session=tok", ...(init?.headers ?? {}) },
+    headers: { cookie: "fd_session=tok", ...(init?.headers ?? {}) },
   }) as never;
 
 function cookieOnLastFetch(): string | null {
@@ -124,7 +124,7 @@ describe("cards / import BFF smoke (coverage floor)", () => {
       "http://api.test:8000/import/sessions/s1/finalize",
       expect.objectContaining({ method: "POST" }),
     );
-    expect(cookieOnLastFetch()).toBe("fh_session=tok");
+    expect(cookieOnLastFetch()).toBe("fd_session=tok");
   });
 
   it("finalize passes a 409 through verbatim rather than flattening it", async () => {
@@ -183,7 +183,7 @@ describe("cards / import BFF smoke (coverage floor)", () => {
       "http://api.test:8000/import/sessions/s1/rows/r1/assign",
       expect.objectContaining({ method: "POST" }),
     );
-    expect(cookieOnLastFetch()).toBe("fh_session=tok");
+    expect(cookieOnLastFetch()).toBe("fd_session=tok");
 
     const del = await import(
       "@/app/api/import/sessions/[sessionId]/rows/[rowId]/delete/route"
@@ -202,7 +202,7 @@ describe("cards / import BFF smoke (coverage floor)", () => {
       "http://api.test:8000/import/sessions/s1/rows/r1/delete",
       expect.objectContaining({ method: "POST" }),
     );
-    expect(cookieOnLastFetch()).toBe("fh_session=tok");
+    expect(cookieOnLastFetch()).toBe("fd_session=tok");
 
     const patch = await import("@/app/api/import/sessions/[sessionId]/rows/[rowId]/route");
     expect(
@@ -221,7 +221,7 @@ describe("cards / import BFF smoke (coverage floor)", () => {
       "http://api.test:8000/import/sessions/s1/rows/r1",
       expect.objectContaining({ method: "PATCH" }),
     );
-    expect(cookieOnLastFetch()).toBe("fh_session=tok");
+    expect(cookieOnLastFetch()).toBe("fd_session=tok");
 
     const unassign = await import(
       "@/app/api/import/sessions/[sessionId]/rows/[rowId]/unassign/route"
@@ -240,7 +240,7 @@ describe("cards / import BFF smoke (coverage floor)", () => {
       "http://api.test:8000/import/sessions/s1/rows/r1/unassign",
       expect.objectContaining({ method: "POST" }),
     );
-    expect(cookieOnLastFetch()).toBe("fh_session=tok");
+    expect(cookieOnLastFetch()).toBe("fd_session=tok");
 
     const undo = await import("@/app/api/import/sessions/[sessionId]/undo/route");
     expect(
@@ -255,7 +255,7 @@ describe("cards / import BFF smoke (coverage floor)", () => {
       "http://api.test:8000/import/sessions/s1/undo",
       expect.objectContaining({ method: "POST" }),
     );
-    expect(cookieOnLastFetch()).toBe("fh_session=tok");
+    expect(cookieOnLastFetch()).toBe("fd_session=tok");
   });
 
   it("PATCH expense origin forwards body", async () => {
@@ -346,7 +346,7 @@ describe("cards / import BFF smoke (coverage floor)", () => {
       "http://api.test:8000/import/sessions/s1/statements/st1/dismiss",
       expect.objectContaining({ method: "POST" }),
     );
-    expect(cookieOnLastFetch()).toBe("fh_session=tok");
+    expect(cookieOnLastFetch()).toBe("fd_session=tok");
 
     fetchMock.mockImplementation(() => Promise.reject(new Error("ECONNREFUSED")));
     const failed = await dismiss.POST(

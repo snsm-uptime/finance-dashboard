@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 
-const STORAGE_PREFIX = "finance-helper.staged-import-discards.";
+const STORAGE_PREFIX = "finance-dashboard.staged-import-discards.";
 
 export type StagedImportDiscards = {
   deleteIds: string[];

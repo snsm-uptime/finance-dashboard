@@ -1,11 +1,11 @@
-# Local / default Compose graph — finance-helper
+# Local / default Compose graph — finance-dashboard
 # Services: db | api | ui only (AD-2). Volumes outside the repo (AD-3 / NFR-9).
 # Requires a local `.env` (copy from `.env.example`) — no silent secret defaults.
 
-# FH_COMPOSE_NAME / API_HOST_PORT / UI_HOST_PORT let parallel Cursor worktrees
+# FD_COMPOSE_NAME / API_HOST_PORT / UI_HOST_PORT let parallel Cursor worktrees
 # run isolated Compose stacks without port or container-name clashes.
 # Defaults preserve the single-checkout local workflow.
-name: ${FH_COMPOSE_NAME:-finance-helper}
+name: ${FD_COMPOSE_NAME:-finance-dashboard}
 
 services:
   db:
@@ -18,7 +18,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - type: bind
-        source: ${FINANCE_HELPER_DATA:-${HOME}/finance-helper}/pgdata
+        source: ${FINANCE_DASHBOARD_DATA:-${HOME}/finance-dashboard}/pgdata
         target: /var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
@@ -37,7 +37,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       SESSION_SECRET: ${SESSION_SECRET}
-      SESSION_COOKIE_NAME: ${SESSION_COOKIE_NAME:-fh_session}
+      SESSION_COOKIE_NAME: ${SESSION_COOKIE_NAME:-fd_session}
       SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
       SESSION_COOKIE_SAMESITE: ${SESSION_COOKIE_SAMESITE:-lax}
       EMAIL_VERIFICATION_REQUIRED: ${EMAIL_VERIFICATION_REQUIRED:-false}
@@ -58,7 +58,7 @@ services:
       AUTH_RATE_LIMIT_PASSWORD_RESET_REQUEST_WINDOW_SECONDS: ${AUTH_RATE_LIMIT_PASSWORD_RESET_REQUEST_WINDOW_SECONDS:-3600}
       AUTH_RATE_LIMIT_VERIFY_REQUEST_MAX: ${AUTH_RATE_LIMIT_VERIFY_REQUEST_MAX:-5}
       AUTH_RATE_LIMIT_VERIFY_REQUEST_WINDOW_SECONDS: ${AUTH_RATE_LIMIT_VERIFY_REQUEST_WINDOW_SECONDS:-3600}
-      AUTH_CLIENT_IP_HEADER: ${AUTH_CLIENT_IP_HEADER:-X-FH-Client-IP}
+      AUTH_CLIENT_IP_HEADER: ${AUTH_CLIENT_IP_HEADER:-X-FD-Client-IP}
       # Docker bridge + loopback only — not blanket RFC1918 (10/8, 192.168/16).
       # Pin tighter (ui container CIDR) if api is reachable beyond the Compose network.
       TRUSTED_PROXY_IPS: ${TRUSTED_PROXY_IPS:-172.16.0.0/12,127.0.0.1,::1}
@@ -73,7 +73,7 @@ services:
       - "${API_HOST_PORT:-8000}:8000"
     volumes:
       - type: bind
-        source: ${FINANCE_HELPER_DATA:-${HOME}/finance-helper}/pdfs
+        source: ${FINANCE_DASHBOARD_DATA:-${HOME}/finance-dashboard}/pdfs
         target: /data/pdfs
     depends_on:
       db:
@@ -95,7 +95,7 @@ services:
       - .env
     environment:
       API_INTERNAL_URL: ${API_INTERNAL_URL}
-      AUTH_CLIENT_IP_HEADER: ${AUTH_CLIENT_IP_HEADER:-X-FH-Client-IP}
+      AUTH_CLIENT_IP_HEADER: ${AUTH_CLIENT_IP_HEADER:-X-FD-Client-IP}
       HOSTNAME: "0.0.0.0"
       PORT: "3000"
     ports:

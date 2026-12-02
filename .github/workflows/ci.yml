@@ -18,16 +18,16 @@ jobs:
         env:
           POSTGRES_USER: finance
           POSTGRES_PASSWORD: finance_ci
-          POSTGRES_DB: finance_helper
+          POSTGRES_DB: finance_dashboard
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U finance -d finance_helper"
+          --health-cmd "pg_isready -U finance -d finance_dashboard"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
-      DATABASE_URL: postgresql+psycopg://finance:finance_ci@localhost:5432/finance_helper
+      DATABASE_URL: postgresql+psycopg://finance:finance_ci@localhost:5432/finance_dashboard
       SESSION_SECRET: ci-session-secret-not-for-prod
       SESSION_COOKIE_SECURE: "false"
       EMAIL_VERIFICATION_REQUIRED: "false"

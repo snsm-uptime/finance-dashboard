@@ -258,7 +258,7 @@ describe("BulkAssignSheet", () => {
       (coffeeLi.querySelector('button[aria-label="Delete"]') as HTMLButtonElement).click();
     });
 
-    expect(localStorage.getItem("finance-helper.staged-import-discards.s1")).toContain("r-coffee");
+    expect(localStorage.getItem("finance-dashboard.staged-import-discards.s1")).toContain("r-coffee");
     expect(
       [...container.querySelectorAll("li")].some((el) =>
         el.textContent?.includes("Coffee") ? el.querySelector('button[aria-label="Delete"]') : false,
@@ -270,7 +270,7 @@ describe("BulkAssignSheet", () => {
       findButtonByText(container, "Restore")?.click();
     });
 
-    expect(localStorage.getItem("finance-helper.staged-import-discards.s1")).toBeNull();
+    expect(localStorage.getItem("finance-dashboard.staged-import-discards.s1")).toBeNull();
     expect(
       [...container.querySelectorAll("li")].some(
         (el) => el.textContent?.includes("Coffee") && el.querySelector('button[aria-label="Delete"]'),
@@ -308,7 +308,7 @@ describe("BulkAssignSheet", () => {
 
     expect(deleteRow).toHaveBeenCalledWith("s1", "r-coffee", expect.anything());
     expect(bulkCommitSession).toHaveBeenCalledWith("s1", "l1", expect.anything());
-    expect(localStorage.getItem("finance-helper.staged-import-discards.s1")).toBeNull();
+    expect(localStorage.getItem("finance-dashboard.staged-import-discards.s1")).toBeNull();
   });
 
   it("finalizes directly (no bulkCommitSession) once every row was moved individually", async () => {
@@ -398,7 +398,7 @@ describe("BulkAssignSheet", () => {
     expect(deleteRow).toHaveBeenCalledTimes(2);
     expect(bulkCommitSession).not.toHaveBeenCalled();
     expect(finalizeSession).toHaveBeenCalledTimes(1);
-    expect(localStorage.getItem("finance-helper.staged-import-discards.s1")).toBeNull();
+    expect(localStorage.getItem("finance-dashboard.staged-import-discards.s1")).toBeNull();
   });
 
   it("closing the sheet routes to /upload", async () => {

@@ -1,5 +1,5 @@
-const STORAGE_KEY = "finance-helper.open-import-session-id";
-const DISCARDED_KEY = "finance-helper.discarded-import-session-ids";
+const STORAGE_KEY = "finance-dashboard.open-import-session-id";
+const DISCARDED_KEY = "finance-dashboard.discarded-import-session-ids";
 
 /** Remember the in-flight import so leaving Home/Account does not lose it. */
 export function rememberOpenImportSession(sessionId: string) {

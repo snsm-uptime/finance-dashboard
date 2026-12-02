@@ -6,7 +6,7 @@ Relative paths assume your primary clone directory is named `finance-dashboard`.
 
 - Docker with Compose v2
 - Optional (faster host feedback): `[uv](https://docs.astral.sh/uv/)` and Node/`npm`
-- Disk for Postgres **outside** the repo (default: `~/finance-helper`)
+- Disk for Postgres **outside** the repo (default: `~/finance-dashboard`)
 
 ## 1. First-time install (primary checkout)
 
@@ -15,13 +15,13 @@ git clone <repo-url> finance-dashboard
 cd finance-dashboard
 
 cp .env.example .env
-# Optional: set FINANCE_HELPER_DATA to an absolute path outside the repo.
-mkdir -p "${FINANCE_HELPER_DATA:-$HOME/finance-helper}/pgdata"
-mkdir -p "${FINANCE_HELPER_DATA:-$HOME/finance-helper}/pdfs"
+# Optional: set FINANCE_DASHBOARD_DATA to an absolute path outside the repo.
+mkdir -p "${FINANCE_DASHBOARD_DATA:-$HOME/finance-dashboard}/pgdata"
+mkdir -p "${FINANCE_DASHBOARD_DATA:-$HOME/finance-dashboard}/pdfs"
 # api's Dockerfile runs as non-root appuser (uid 10001) with no chown-on-start
 # entrypoint (unlike the official postgres image, which fixes pgdata's
 # ownership itself) — open pdfs/ up so appuser can write into it.
-chmod 777 "${FINANCE_HELPER_DATA:-$HOME/finance-helper}/pdfs"
+chmod 777 "${FINANCE_DASHBOARD_DATA:-$HOME/finance-dashboard}/pdfs"
 ```
 
 Start the hot-reload stack (`db` / `api` / `ui`):
@@ -47,7 +47,7 @@ Stop / restart:
 ./scripts/compose-down.sh --wipe   # also remove named Compose volumes (not Postgres bind data)
 ```
 
-`--wipe` maps to `docker compose down -v` (named volumes such as `ui_node_modules`). Postgres is a host bind under `FINANCE_HELPER_DATA` / `~/finance-helper-wt/...` and is **not** deleted by `--wipe`.
+`--wipe` maps to `docker compose down -v` (named volumes such as `ui_node_modules`). Postgres is a host bind under `FINANCE_DASHBOARD_DATA` / `~/finance-dashboard-wt/...` and is **not** deleted by `--wipe`.
 
 Day-to-day product setup notes (tests, prod overlay) live in `README.md`. This file is the parallel-agent / Compose cheat sheet.
 
@@ -87,7 +87,7 @@ Deps only (start Compose yourself later):
 START_COMPOSE=0 ../finance-dashboard/scripts/worktree/worktree-bootstrap.sh
 ```
 
-Bootstrap copies `.env` from the primary checkout when present, assigns unique `FH_COMPOSE_NAME` / ports / data dir under `~/finance-helper-wt/`, installs deps, and optionally starts Compose. It sets `ROOT_WORKTREE_PATH` for you via git (override with `ROOT_WORKTREE_PATH=...` if discovery fails for a renamed clone).
+Bootstrap copies `.env` from the primary checkout when present, assigns unique `FD_COMPOSE_NAME` / ports / data dir under `~/finance-dashboard-wt/`, installs deps, and optionally starts Compose. It sets `ROOT_WORKTREE_PATH` for you via git (override with `ROOT_WORKTREE_PATH=...` if discovery fails for a renamed clone).
 
 ### Run / stop in a worktree
 
@@ -134,7 +134,7 @@ Prefer stopping Compose first; `worktree-remove` also attempts `compose-down` wh
 ./scripts/worktree/worktree-remove.sh <slug>
 ```
 
-Postgres data under `~/finance-helper-wt/` is left alone unless you delete that directory on disk.
+Postgres data under `~/finance-dashboard-wt/` is left alone unless you delete that directory on disk.
 
 ## 3. UI component conventions
 
@@ -182,7 +182,7 @@ docker compose -p <project-name> \
   run --rm api pytest -q
 ```
 
-**In a worktree, you must pass the *same* `-f` file list the running stack was started with** (base + `dev` + `worktree` + `test`), and the same `-p <project-name>` (`FH_COMPOSE_NAME`, printed by `worktree-bootstrap`/visible via `docker compose ls`). Passing only `-f docker-compose.yml -f docker-compose.test.yml` — omitting `dev`/`worktree` — starts a `run` that doesn't match the already-running `db`/network for that project name and just **hangs** (no error). Check `docker compose ls` first if unsure which overlays are active, or `docker inspect <api-container> --format '{{.Config.Env}}' | tr ' ' '\n' | grep DATABASE_URL` to confirm you're pointing at the right one.
+**In a worktree, you must pass the *same* `-f` file list the running stack was started with** (base + `dev` + `worktree` + `test`), and the same `-p <project-name>` (`FD_COMPOSE_NAME`, printed by `worktree-bootstrap`/visible via `docker compose ls`). Passing only `-f docker-compose.yml -f docker-compose.test.yml` — omitting `dev`/`worktree` — starts a `run` that doesn't match the already-running `db`/network for that project name and just **hangs** (no error). Check `docker compose ls` first if unsure which overlays are active, or `docker inspect <api-container> --format '{{.Config.Env}}' | tr ' ' '\n' | grep DATABASE_URL` to confirm you're pointing at the right one.
 
 The `test` overlay rebuilds `api` with `--group dev` (adds `pytest`, `ruff`) — the default prod image is `--no-dev` and doesn't have them. `docker exec` into the already-running dev `api` container will fail with `No module named pytest`; always go through `run` on the test-overlay build instead.
 

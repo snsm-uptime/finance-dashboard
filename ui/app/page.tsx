@@ -42,7 +42,7 @@ export default async function Home() {
         </svg>
         <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 px-6 py-20 text-center">
           <h1 className="m-0 text-[2.25rem] font-semibold leading-[1.15]">
-            Finance Helper
+            Finance Dashboard
           </h1>
           <p className="m-0 max-w-lg text-muted leading-[1.5]">
             This tool helps you share expenses with roommates and friends, keep

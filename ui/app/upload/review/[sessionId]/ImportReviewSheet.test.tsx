@@ -408,7 +408,7 @@ describe("ImportReviewSheet", () => {
       ) as HTMLElement;
       (coffeeLi.querySelector('button[aria-label="Discard"]') as HTMLButtonElement).click();
     });
-    expect(localStorage.getItem("finance-helper.staged-import-discards.s1")).toContain(
+    expect(localStorage.getItem("finance-dashboard.staged-import-discards.s1")).toContain(
       "r-coffee",
     );
     await act(async () => {
@@ -420,7 +420,7 @@ describe("ImportReviewSheet", () => {
     expect(deleteRow).toHaveBeenCalledWith("s1", "r-coffee", expect.anything());
     expect(finalizeSession).not.toHaveBeenCalled();
     expect(container.querySelector("[role='alert']")?.textContent).toBe("cannot delete");
-    expect(localStorage.getItem("finance-helper.staged-import-discards.s1")).toContain(
+    expect(localStorage.getItem("finance-dashboard.staged-import-discards.s1")).toContain(
       "r-coffee",
     );
 
@@ -441,7 +441,7 @@ describe("ImportReviewSheet", () => {
     );
     expect(onSessionUpdate).toHaveBeenCalledTimes(2);
     expect(push).not.toHaveBeenCalled();
-    expect(localStorage.getItem("finance-helper.staged-import-discards.s1")).toBeNull();
+    expect(localStorage.getItem("finance-dashboard.staged-import-discards.s1")).toBeNull();
   });
 
   it("Discard stages checked rows without calling unassignRow until Save", async () => {
@@ -499,7 +499,7 @@ describe("ImportReviewSheet", () => {
       statements: [{ ...leakedSession.statements[0], rows: [], assigned_rows: keepers }],
     };
     localStorage.setItem(
-      "finance-helper.staged-import-discards.s1",
+      "finance-dashboard.staged-import-discards.s1",
       JSON.stringify({
         deleteIds: ["r-trash"],
         sheetDiscardIds: ["r-coffee"],
@@ -550,7 +550,7 @@ describe("ImportReviewSheet", () => {
     );
     expect(push).not.toHaveBeenCalled();
     expect(container.querySelector("[role='alert']")).toBeNull();
-    expect(localStorage.getItem("finance-helper.staged-import-discards.s1")).toBeNull();
+    expect(localStorage.getItem("finance-dashboard.staged-import-discards.s1")).toBeNull();
   });
 
   it("Change List unassigns only the selected rows; failure skips later rows and stays on the sheet", async () => {

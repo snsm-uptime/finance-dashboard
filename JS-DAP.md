@@ -90,7 +90,7 @@ internally, so the two can't drift apart).
 2. **Confirm both inspectors started** — tail `ui` logs for the V8 inspector banners:
    ```bash
    docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.worktree.yml \
-     -p fh-feat-5-5-8-settle-up-simplify-suggested-transfe logs -f ui
+     -p fd-feat-5-5-8-settle-up-simplify-suggested-transfe logs -f ui
    ```
    Expect two: `Debugger listening on ws://0.0.0.0:9229/<uuid>` (the CLI wrapper) and a
    second one on `0.0.0.0:9230` shortly after (the `next-server` child — this is the one

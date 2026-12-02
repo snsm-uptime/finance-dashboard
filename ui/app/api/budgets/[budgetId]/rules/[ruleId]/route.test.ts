@@ -23,7 +23,7 @@ describe("DELETE /api/budgets/[budgetId]/rules/[ruleId] BFF", () => {
 
     const request = new Request("http://localhost/api/budgets/b1/rules/r1", {
       method: "DELETE",
-      headers: { cookie: "fh_session=tok" },
+      headers: { cookie: "fd_session=tok" },
     });
 
     const response = await DELETE(request as never, context("b1", "r1") as never);
@@ -32,7 +32,7 @@ describe("DELETE /api/budgets/[budgetId]/rules/[ruleId] BFF", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("http://api.test:8000/budgets/b1/rules/r1");
     expect(init.method).toBe("DELETE");
-    expect((init.headers as Headers).get("Cookie")).toBe("fh_session=tok");
+    expect((init.headers as Headers).get("Cookie")).toBe("fd_session=tok");
   });
 
   it("returns 502 bad_gateway when upstream is unavailable", async () => {

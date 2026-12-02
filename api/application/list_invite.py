@@ -122,13 +122,13 @@ def build_invite_email_message(
         if kind == "join":
             subject = f"Invitación a unirte a {safe_name}"
             body_text = (
-                f"{safe_inviter} te invitó a la lista «{safe_name}» en finance-helper.\n\n"
+                f"{safe_inviter} te invitó a la lista «{safe_name}» en finance-dashboard.\n\n"
                 f"Abre este enlace para unirte (válido {ttl_days} días):\n{link}\n\n"
                 "Si no esperabas esta invitación, puedes ignorar este correo.\n"
             )
             body_html = (
                 f"<p>{safe_inviter_html} te invitó a la lista «{safe_list_html}» "
-                "en finance-helper.</p>"
+                "en finance-dashboard.</p>"
                 f"<p>Abre este enlace para unirte (válido {ttl_days} días):</p>"
                 f'<p><a href="{safe_href}">Unirme a la lista</a></p>'
                 "<p>Si no esperabas esta invitación, puedes ignorar este correo.</p>"
@@ -136,13 +136,13 @@ def build_invite_email_message(
         else:
             subject = f"Crea tu cuenta para unirte a {safe_name}"
             body_text = (
-                f"{safe_inviter} te invitó a la lista «{safe_name}» en finance-helper.\n\n"
+                f"{safe_inviter} te invitó a la lista «{safe_name}» en finance-dashboard.\n\n"
                 f"Crea una cuenta con este enlace para unirte (válido {ttl_days} días):\n{link}\n\n"
                 "Si no esperabas esta invitación, puedes ignorar este correo.\n"
             )
             body_html = (
                 f"<p>{safe_inviter_html} te invitó a la lista «{safe_list_html}» "
-                "en finance-helper.</p>"
+                "en finance-dashboard.</p>"
                 f"<p>Crea una cuenta con este enlace para unirte (válido {ttl_days} días):</p>"
                 f'<p><a href="{safe_href}">Crear cuenta y unirme</a></p>'
                 "<p>Si no esperabas esta invitación, puedes ignorar este correo.</p>"
@@ -157,13 +157,13 @@ def build_invite_email_message(
     if kind == "join":
         subject = f"Invitation to join {safe_name}"
         body_text = (
-            f"{safe_inviter} invited you to the list “{safe_name}” on finance-helper.\n\n"
+            f"{safe_inviter} invited you to the list “{safe_name}” on finance-dashboard.\n\n"
             f"Open this link to join (valid for {ttl_days} days):\n{link}\n\n"
             "If you weren’t expecting this, you can ignore this email.\n"
         )
         body_html = (
             f"<p>{safe_inviter_html} invited you to the list “{safe_list_html}” "
-            "on finance-helper.</p>"
+            "on finance-dashboard.</p>"
             f"<p>Open this link to join (valid for {ttl_days} days):</p>"
             f'<p><a href="{safe_href}">Join the list</a></p>'
             "<p>If you weren’t expecting this, you can ignore this email.</p>"
@@ -171,13 +171,13 @@ def build_invite_email_message(
     else:
         subject = f"Create an account to join {safe_name}"
         body_text = (
-            f"{safe_inviter} invited you to the list “{safe_name}” on finance-helper.\n\n"
+            f"{safe_inviter} invited you to the list “{safe_name}” on finance-dashboard.\n\n"
             f"Create an account with this link to join (valid for {ttl_days} days):\n{link}\n\n"
             "If you weren’t expecting this, you can ignore this email.\n"
         )
         body_html = (
             f"<p>{safe_inviter_html} invited you to the list “{safe_list_html}” "
-            "on finance-helper.</p>"
+            "on finance-dashboard.</p>"
             f"<p>Create an account with this link to join (valid for {ttl_days} days):</p>"
             f'<p><a href="{safe_href}">Create account and join</a></p>'
             "<p>If you weren’t expecting this, you can ignore this email.</p>"

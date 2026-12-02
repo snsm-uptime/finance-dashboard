@@ -336,7 +336,7 @@ describe("UploadPanel", () => {
   });
 
   it("does not resurrect a stale tab id when the server has no active session", async () => {
-    sessionStorage.setItem("finance-helper.open-import-session-id", "s1");
+    sessionStorage.setItem("finance-dashboard.open-import-session-id", "s1");
 
     await act(async () => {
       root.render(<UploadPanel initialSession={null} />);
@@ -344,7 +344,7 @@ describe("UploadPanel", () => {
 
     expect(fetchImportSession).not.toHaveBeenCalled();
     expect(container.querySelector('input[type="file"]')).not.toBeNull();
-    expect(sessionStorage.getItem("finance-helper.open-import-session-id")).toBeNull();
+    expect(sessionStorage.getItem("finance-dashboard.open-import-session-id")).toBeNull();
   });
 
   it("queues a pending row per selected file before upload", async () => {

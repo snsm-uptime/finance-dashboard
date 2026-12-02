@@ -38,10 +38,10 @@ Day-to-day Compose helpers (work in primary or any worktree):
 Each worktree receives a unique, auto-generated `.env` block:
 
 ```
-FH_COMPOSE_NAME=fh-{branch-slug}           # e.g., fh-feat-2-3-invite
+FD_COMPOSE_NAME=fd-{branch-slug}           # e.g., fd-feat-2-3-invite
 API_HOST_PORT={8010..8400}                 # Stable offset from worktree path
 UI_HOST_PORT={3010..3400}                  # Stable offset from worktree path
-FINANCE_HELPER_DATA=~/finance-helper-wt/{compose-name}  # Isolated Postgres data
+FINANCE_DASHBOARD_DATA=~/finance-dashboard-wt/{compose-name}  # Isolated Postgres data
 PUBLIC_APP_URL=http://localhost:{UI_HOST_PORT}  # Used for email links, etc.
 ```
 
@@ -81,8 +81,8 @@ This:
 ```
 ==> Primary checkout: /path/to/finance-dashboard
 ==> Worktree:         /path/to/finance-dashboard-wt-2-3-invite
-==> Worktree Compose: name=fh-2-3-invite api=:8040 ui=:3040
-==> Postgres data: ~/finance-helper-wt/fh-2-3-invite/pgdata
+==> Worktree Compose: name=fd-2-3-invite api=:8040 ui=:3040
+==> Postgres data: ~/finance-dashboard-wt/fd-2-3-invite/pgdata
 
 Worktree ready: /path/to/finance-dashboard-wt-2-3-invite
 UI:  http://localhost:3040

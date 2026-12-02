@@ -22,8 +22,8 @@ const petrona = Petrona({
 });
 
 export const metadata: Metadata = {
-  title: "finance-helper",
-  description: "Self-hosted shared finance helper",
+  title: "finance-dashboard",
+  description: "Self-hosted shared finance dashboard",
 };
 
 export default function RootLayout({

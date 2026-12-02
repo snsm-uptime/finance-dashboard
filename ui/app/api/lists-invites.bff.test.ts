@@ -25,7 +25,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
     const { GET } = await import("@/app/api/lists/route");
     const response = await GET(
       new Request("http://localhost/api/lists", {
-        headers: { cookie: "fh_session=tok" },
+        headers: { cookie: "fd_session=tok" },
       }) as never,
     );
     expect(response.status).toBe(200);
@@ -41,7 +41,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
       new Request("http://localhost/api/lists", {
         method: "POST",
         headers: {
-          cookie: "fh_session=tok",
+          cookie: "fd_session=tok",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ name: "Home" }),
@@ -59,7 +59,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
     const ctx = { params: Promise.resolve({ listId: "l1" }) };
     const getRes = await mod.GET(
       new Request("http://localhost/api/lists/l1", {
-        headers: { cookie: "fh_session=tok" },
+        headers: { cookie: "fd_session=tok" },
       }) as never,
       ctx,
     );
@@ -69,7 +69,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
       new Request("http://localhost/api/lists/l1", {
         method: "PATCH",
         headers: {
-          cookie: "fh_session=tok",
+          cookie: "fd_session=tok",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ name: "Renamed" }),
@@ -82,7 +82,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
   it("GET balances / expenses / default-split / members forward", async () => {
     const ctx = { params: Promise.resolve({ listId: "l1" }) };
     const request = new Request("http://localhost/api/lists/l1/x", {
-      headers: { cookie: "fh_session=tok" },
+      headers: { cookie: "fd_session=tok" },
     }) as never;
 
     const balances = await import("@/app/api/lists/[listId]/balances/route");
@@ -101,7 +101,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
       new Request("http://localhost/api/lists/l1/default-split", {
         method: "PUT",
         headers: {
-          cookie: "fh_session=tok",
+          cookie: "fd_session=tok",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ mode: "even" }),
@@ -117,7 +117,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
       new Request("http://localhost/api/lists/l1/expenses", {
         method: "POST",
         headers: {
-          cookie: "fh_session=tok",
+          cookie: "fd_session=tok",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -142,7 +142,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
       new Request("http://localhost/api/lists/l1/invites", {
         method: "POST",
         headers: {
-          cookie: "fh_session=tok",
+          cookie: "fd_session=tok",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ email: "a@b.com" }),
@@ -168,7 +168,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
       new Request("http://localhost/api/invites/accept", {
         method: "POST",
         headers: {
-          cookie: "fh_session=tok",
+          cookie: "fd_session=tok",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ token: "abc" }),
@@ -184,7 +184,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
     const gone = await DELETE(
       new Request("http://localhost/api/lists/l1", {
         method: "DELETE",
-        headers: { cookie: "fh_session=tok" },
+        headers: { cookie: "fd_session=tok" },
       }) as never,
       ctx,
     );
@@ -228,7 +228,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
       new Request("http://localhost/api/lists/l1", {
         method: "PATCH",
         headers: {
-          cookie: "fh_session=tok",
+          cookie: "fd_session=tok",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ name: 1 }),
@@ -260,7 +260,7 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
       new Request("http://localhost/api/lists/l1/statements/s1/reassign", {
         method: "POST",
         headers: {
-          cookie: "fh_session=tok",
+          cookie: "fd_session=tok",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ destination_list_id: "l2" }),
@@ -273,6 +273,6 @@ describe("lists / invites BFF smoke (coverage floor)", () => {
       expect.objectContaining({ method: "POST" }),
     );
     const init = fetchMock.mock.calls.at(-1)?.[1] as { headers?: HeadersInit } | undefined;
-    expect(new Headers(init?.headers).get("Cookie")).toBe("fh_session=tok");
+    expect(new Headers(init?.headers).get("Cookie")).toBe("fd_session=tok");
   });
 });

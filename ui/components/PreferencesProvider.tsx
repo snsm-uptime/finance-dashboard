@@ -17,8 +17,8 @@ import {
   type ThemePreference,
 } from "@/lib/i18n/locale";
 
-const THEME_CACHE_KEY = "fh_theme_cache";
-const LANG_CACHE_KEY = "fh_lang_cache";
+const THEME_CACHE_KEY = "fd_theme_cache";
+const LANG_CACHE_KEY = "fd_lang_cache";
 
 /** Bumped on sign-out / password-reset so in-flight GET refresh cannot rewrite cache. */
 let prefsSessionEpoch = 0;

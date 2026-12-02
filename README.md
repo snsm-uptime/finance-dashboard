@@ -1,4 +1,4 @@
-# finance-helper
+# finance-dashboard
 
 A self-hosted web app that turns bank statement PDFs into a queryable, shared financial record.
 
@@ -14,9 +14,9 @@ Prerequisites: Docker Compose, and enough disk for a Postgres volume **outside**
 
 ```bash
 cp .env.example .env
-# Optional: set FINANCE_HELPER_DATA to an absolute path outside the repo.
-# If omitted, Compose defaults to $HOME/finance-helper.
-mkdir -p "${FINANCE_HELPER_DATA:-$HOME/finance-helper}/pgdata"
+# Optional: set FINANCE_DASHBOARD_DATA to an absolute path outside the repo.
+# If omitted, Compose defaults to $HOME/finance-dashboard.
+mkdir -p "${FINANCE_DASHBOARD_DATA:-$HOME/finance-dashboard}/pgdata"
 ```
 
 ### Hot reload (day-to-day development)
@@ -66,7 +66,7 @@ Matches `.github/workflows/ci.yml`: host `uv` + a Postgres reachable on `localho
 ```bash
 cd api
 uv sync --group dev
-DATABASE_URL=postgresql+psycopg://finance:finance_ci@localhost:5432/finance_helper \
+DATABASE_URL=postgresql+psycopg://finance:finance_ci@localhost:5432/finance_dashboard \
   SESSION_SECRET=ci-session-secret-not-for-prod \
   SESSION_COOKIE_SECURE=false \
   EMAIL_VERIFICATION_REQUIRED=false \
@@ -82,7 +82,7 @@ api/     FastAPI hexagonal seed (domain | application | adapters | api)
 ui/      Next.js App Router (output: standalone)
 ```
 
-Postgres data and future statement PDFs live under `FINANCE_HELPER_DATA` on the host — never commit real statements or `.env`. Operator samples may live in a local `bank_data/` folder (gitignored).
+Postgres data and future statement PDFs live under `FINANCE_DASHBOARD_DATA` on the host — never commit real statements or `.env`. Operator samples may live in a local `bank_data/` folder (gitignored).
 
 ## How it works
 

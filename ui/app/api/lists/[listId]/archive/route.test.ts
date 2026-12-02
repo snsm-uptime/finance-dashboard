@@ -29,7 +29,7 @@ describe("POST /api/lists/{listId}/archive BFF", () => {
 
     const request = new Request("http://localhost/api/lists/l1/archive", {
       method: "POST",
-      headers: { cookie: "fh_session=tok" },
+      headers: { cookie: "fd_session=tok" },
     });
 
     const response = await POST(request as never, context("l1"));
@@ -39,7 +39,7 @@ describe("POST /api/lists/{listId}/archive BFF", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("http://api.test:8000/lists/l1/archive");
     expect(init.method).toBe("POST");
-    expect((init.headers as Headers).get("Cookie")).toBe("fh_session=tok");
+    expect((init.headers as Headers).get("Cookie")).toBe("fd_session=tok");
   });
 
   it("passes through a 403 (non-owner) upstream error", async () => {

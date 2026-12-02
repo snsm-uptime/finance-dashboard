@@ -30,7 +30,7 @@ logging.basicConfig(
 
 
 def create_app() -> FastAPI:
-    application = FastAPI(title="finance-helper-api", version="0.1.0")
+    application = FastAPI(title="finance-dashboard-api", version="0.1.0")
     application.state.auth_settings = load_auth_settings()
     application.state.rate_limiter = SlidingWindowRateLimiter()
 

@@ -55,7 +55,7 @@ export default function Docs() {
   const hashId = useHashId();
   const backHref = useBackHref();
   const [highlightId, setHighlightId] = useState<string | null>(null);
-  useChromeHeader({ backHref, title: "Finance Helper" });
+  useChromeHeader({ backHref, title: "Finance Dashboard" });
 
   useEffect(() => {
     if (!hashId) return;
@@ -96,7 +96,7 @@ export default function Docs() {
         Tutorials &amp; guides
       </h1>
       <p className="mt-2 text-muted leading-[1.5]">
-        Quick references for the main things you can do in Finance Helper.
+        Quick references for the main things you can do in Finance Dashboard.
       </p>
 
       <div className="mt-8 flex flex-col gap-6">
