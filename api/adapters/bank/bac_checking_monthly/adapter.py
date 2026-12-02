@@ -37,6 +37,7 @@ _logger = logging.getLogger(__name__)
 _TITLE_MARKER = "Transacciones del mes"
 _BALANCE_MARKER = "Balance de la cuenta"
 _SUMMARY_MARKER = "Resumen de estado de cuenta"
+_TABLE_HEADER_PREFIX = "Fecha Referencia"
 
 _DATE_FORMAT = "%d/%m/%Y"
 _DATE_LED_RE = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}\b")
@@ -302,8 +303,13 @@ def _classify_pages(
     summary: list[SectionTotal] = []
     totals: PrintedTotals | None = None
     in_summary = False
+    # Only lines inside the movement table can be stray movements. The balance block
+    # above the table ("CRC <saldo> <retenidos> <disponible>") also ends in amounts.
+    in_table = False
 
     for page_no, lines in pages:
+        # The header block repeats on every page, so each page starts outside the table.
+        in_table = False
         for line in lines:
             if line.startswith(_SUMMARY_MARKER):
                 in_summary = True
@@ -317,9 +323,12 @@ def _classify_pages(
                 if totals_match:
                     totals = _printed_totals(totals_match)
                 continue
+            if line.startswith(_TABLE_HEADER_PREFIX):
+                in_table = True
+                continue
             if _DATE_LED_RE.match(line):
                 entries.append(_classify_movement(line, page_no))
-            elif _ends_with_three_amounts(line):
+            elif in_table and _ends_with_three_amounts(line):
                 # An amount line with no date at the start (a stray movement, not a header).
                 tokens = line.split()
                 code = tokens[1] if len(tokens) > 1 and _CODE_RE.match(tokens[1]) else None

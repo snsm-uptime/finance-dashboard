@@ -358,3 +358,28 @@ def test_other_fixtures_are_not_claimed(adapter) -> None:
 def test_result_dates_are_iso_and_period_is_a_date(adapter, clean_bytes) -> None:
     result = adapter.parse_statement(clean_bytes)
     assert date.fromisoformat(result.period_start) <= date.fromisoformat(result.period_end)
+
+
+# --- Regression: the balance block above the table is not a movement -----------
+
+
+def test_balance_block_line_is_not_flagged_or_break_the_chain(adapter, monkeypatch) -> None:
+    # Real statements print "CRC <saldo en libros> <retenidos> <saldo disponible>"
+    # between the "Balance de la cuenta" title and the table's column header. It
+    # ends in three amounts, so it must not be read as an amount line with no date.
+    original = gen._header_lines
+    monkeypatch.setattr(
+        gen,
+        "_header_lines",
+        lambda: [
+            *original()[:8],
+            "Moneda Saldo en libros* Retenidos y diferidos Saldo disponible",
+            "CRC 81604.65 0.00 81604.65",
+            *original()[8:],
+        ],
+    )
+    result = adapter.parse_statement(gen.build_clean())
+    assert result.flagged == []
+    assert result.chain_notes == []
+    assert len(result.rows) == _clean.EXPECTED_ROW_COUNT
+    assert result.chain.closing_balance == Decimal(_clean.EXPECTED_CLOSING_BALANCE)
