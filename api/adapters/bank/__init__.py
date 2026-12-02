@@ -11,8 +11,14 @@ from __future__ import annotations
 
 from application.bank_adapters import BankAdapter
 
+from adapters.bank.bac_checking_monthly.adapter import BacCheckingMonthlyAdapter
 from adapters.bank.bac_credit.adapter import BacCreditAdapter
 from adapters.bank.bac_debit.adapter import BacDebitAdapter
 from adapters.bank.promerica.adapter import PromericaAdapter
 
-ADAPTERS: list[BankAdapter] = [BacCreditAdapter(), BacDebitAdapter(), PromericaAdapter()]
+ADAPTERS: list[BankAdapter] = [
+    BacCreditAdapter(),
+    BacDebitAdapter(),
+    PromericaAdapter(),
+    BacCheckingMonthlyAdapter(),
+]
